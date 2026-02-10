@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <base target="_self">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Venom: The Living Symbiote | Marvel Dark Experience</title>
+     <meta name="description" content="An interactive exploration of Venom - the living symbiote. Experience the horror, power, and evolution of Marvel's most dangerous anti-hero.">
+    <meta name="keywords" content="Venom, Symbiote, Marvel, Anti-Hero, Eddie Brock, Carnage, Spider-Man, Dark Marvel">
+    <meta property="og:title" content="Venom: The Living Symbiote">
+    <meta property="og:description" content="Experience the living, breathing symbiote in this dark Marvel cinematic website.">
+    <meta property="og:type" content="website">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Roboto+Condensed:wght@300;400;700&display=swap" rel="stylesheet">
+   
+    <style>
+        @keyframes pulse {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+        @keyframes breathe {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+        @keyframes tendrilCrawl {
+            0% { transform: translateX(-100%) translateY(-50%); }
+            100% { transform: translateX(100vw) translateY(50%); }
+        }
+        @keyframes tongueFlick {
+            0%, 85% { transform: scaleY(0); opacity: 0; }
+            90% { transform: scaleY(1); opacity: 1; }
+            95% { transform: scaleY(1.2); opacity: 0.8; }
+            100% { transform: scaleY(0); opacity: 0; }
+        }
+        @keyframes liquidStretch {
+            0%, 100% { transform: scaleX(1); }
+            50% { transform: scaleX(1.1); }
+        }
+        @keyframes slimeDrip {
+            0% { transform: translateY(-100%); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(100vh); opacity: 0; }
+        }
+        @keyframes organicDistortion {
+            0%, 100% { filter: url("#displacementFilter"); }
+            50% { filter: url("#displacementFilter2"); }
+        }
+        .venom-eye {
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.8),
+                        0 0 40px rgba(255, 255, 255, 0.6),
+                        0 0 60px rgba(255, 255, 255, 0.4);
+            animation: pulse 3s infinite;
+        }
+        .section-transition {
+            transition: all 0.8s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        }
+        .parallax-layer {
+            transition: transform 0.3s ease-out;
+        }
+        .bite-mark {
+            clip-path: polygon(20% 0%, 80% 0%, 100% 20%, 100% 80%, 80% 100%, 20% 100%, 0% 80%, 0% 20%);
+        }
+        .organic-texture {
+            background-image: 
+                radial-gradient(circle at 25% 25%, rgba(20, 20, 20, 0.8) 2px, transparent 2px),
+                radial-gradient(circle at 75% 75%, rgba(30, 30, 30, 0.6) 1px, transparent 1px);
+            background-size: 50px 50px, 30px 30px;
+        }
+        .scroll-indicator {
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-10px);}
+            60% {transform: translateY(-5px);}
+        }
+        .glitch-text {
+            position: relative;
+        }
+        .glitch-text::before,
+        .glitch-text::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        .glitch-text::before {
+            animation: glitch-anim 5s infinite linear alternate-reverse;
+            left: 2px;
+            text-shadow: -1px 0 red;
+            clip: rect(44px, 450px, 56px, 0);
+        }
+        .glitch-text::after {
+            animation: glitch-anim2 5s infinite linear alternate-reverse;
+            left: -2px;
+            text-shadow: -1px 0 cyan;
+            clip: rect(44px, 450px, 56px, 0);
+        }
+        @keyframes glitch-anim {
+            0% { clip: rect(31px, 9999px, 94px, 0); }
+            4% { clip: rect(112px, 9999px, 76px, 0); }
+            8% { clip: rect(85px, 9999px, 77px, 0); }
+            12% { clip: rect(27px, 9999px, 97px, 0); }
+            16% { clip: rect(64px, 9999px, 98px, 0); }
+            20% { clip: rect(61px, 9999px, 85px, 0); }
+            24% { clip: rect(99px, 9999px, 114px, 0); }
+            28% { clip: rect(34px, 9999px, 115px, 0); }
+            32% { clip: rect(98px, 9999px, 129px, 0); }
+            36% { clip: rect(43px, 9999px, 96px, 0); }
+            40% { clip: rect(31px, 9999px, 94px, 0); }
+            100% { clip: rect(31px, 9999px, 94px, 0); }
+        }
+        @keyframes glitch-anim2 {
+            0% { clip: rect(65px, 9999px, 119px, 0); }
+            4% { clip: rect(52px, 9999px, 99px, 0); }
+            8% { clip: rect(110px, 9999px, 73px, 0); }
+            12% { clip: rect(54px, 9999px, 149px, 0); }
+            16% { clip: rect(105px, 9999px, 69px, 0); }
+            20% { clip: rect(88px, 9999px, 132px, 0); }
+            24% { clip: rect(84px, 9999px, 120px, 0); }
+            28% { clip: rect(84px, 9999px, 86px, 0); }
+            32% { clip: rect(24px, 9999px, 136px, 0); }
+            36% { clip: rect(84px, 9999px, 84px, 0); }
+            40% { clip: rect(65px, 9999px, 119px, 0); }
+            100% { clip: rect(65px, 9999px, 119px, 0); }
+        }
+    </style>
+</head>
+<body class="bg-black text-white font-['Roboto_Condensed'] overflow-x-hidden">
+    <!-- SVG Filters for Organic Distortion -->
+    <svg class="hidden">
+        <defs>
+            <filter id="displacementFilter">
+                <feTurbulence type="turbulence" baseFrequency="0.01" numOctaves="1" result="turbulence"/>
+                <feDisplacementMap in2="turbulence" in="SourceGraphic" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+            </filter>
+            <filter id="displacementFilter2">
+                <feTurbulence type="turbulence" baseFrequency="0.02" numOctaves="2" result="turbulence"/>
+                <feDisplacementMap in2="turbulence" in="SourceGraphic" scale="8" xChannelSelector="R" yChannelSelector="G"/>
+            </filter>
+        </defs>
+    </svg>
+
+    <!-- Animated Background Elements -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <!-- Organic Texture Background -->
+        <div class="absolute inset-0 organic-texture opacity-30"></div>
+        
+        <!-- Pulsing Background -->
+        <div class="absolute inset-0 bg-gradient-radial from-transparent via-black to-black animate-pulse" style="animation-duration: 8s;"></div>
+        
+        <!-- Tendrils -->
+        <div class="absolute top-1/4 left-0 w-32 h-1 bg-gradient-to-r from-transparent via-gray-800 to-transparent animate-tendrilCrawl" style="animation: tendrilCrawl 25s linear infinite; animation-delay: 0s;"></div>
+        <div class="absolute top-1/3 right-0 w-24 h-1 bg-gradient-to-l from-transparent via-gray-800 to-transparent animate-tendrilCrawl" style="animation: tendrilCrawl 30s linear infinite; animation-delay: 5s; transform: rotate(180deg);"></div>
+        <div class="absolute bottom-1/4 left-0 w-40 h-1 bg-gradient-to-r from-transparent via-gray-700 to-transparent animate-tendrilCrawl" style="animation: tendrilCrawl 35s linear infinite; animation-delay: 10s; transform: rotate(10deg);"></div>
+        
+        <!-- Tongue Animation -->
+        <div class="absolute top-1/2 left-1/4 w-1 h-0 bg-gradient-to-b from-transparent via-red-600 to-transparent origin-top animate-tongueFlick" style="animation: tongueFlick 15s infinite; animation-delay: 7s;"></div>
+        <div class="absolute top-1/3 right-1/3 w-1 h-0 bg-gradient-to-b from-transparent via-red-700 to-transparent origin-top animate-tongueFlick" style="animation: tongueFlick 20s infinite; animation-delay: 12s;"></div>
+    </div>
+
+    <!-- Navigation -->
+    <header class="fixed top-0 w-full z-50 bg-black/80 backdrop-blur-sm border-b border-gray-900">
+        <nav class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <div class="w-8 h-8 rounded-full venom-eye"></div>
+                    <h1 class="text-2xl font-['Orbitron'] font-bold tracking-wider">
+                        <span class="text-white">VENOM</span>
+                        <span class="text-red-600">:</span>
+                        <span class="text-gray-400">SYMBIOTE</span>
+                    </h1>
+                </div>
+                
+                <div class="hidden md:flex space-x-8">
+                    <a href="#hero" class="nav-link text-gray-300 hover:text-white transition-all duration-300 relative group">
+                        <span>EMERGENCE</span>
+                        <div class="absolute bottom-0 left-0 w-0 h-0.5 bg-red-600 group-hover:w-full transition-all duration-300"></div>
+                    </a>
+                    <a href="#origin" class="nav-link text-gray-300 hover:text-white transition-all duration-300 relative group">
+                        <span>ORIGIN</span>
+                        <div class="absolute bottom-0 left-0 w-0 h-0.5 bg-red-600 group-hover:w-full transition-all duration-300"></div>
+                    </a>
+                    <a href="#hosts" class="nav-link text-gray-300 hover:text-white transition-all duration-300 relative group">
+                        <span>HOSTS</span>
+                        <div class="absolute bottom-0 left-0 w-0 h-0.5 bg-red-600 group-hover:w-full transition-all duration-300"></div>
+                    </a>
+                    <a href="#abilities" class="nav-link text-gray-300 hover:text-white transition-all duration-300 relative group">
+                        <span>ABILITIES</span>
+                        <div class="absolute bottom-0 left-0 w-0 h-0.5 bg-red-600 group-hover:w-full transition-all duration-300"></div>
+                    </a>
+                    <a href="#evolution" class="nav-link text-gray-300 hover:text-white transition-all duration-300 relative group">
+                        <span>EVOLUTION</span>
+                        <div class="absolute bottom-0 left-0 w-0 h-0.5 bg-red-600 group-hover:w-full transition-all duration-300"></div>
+                    </a>
+                </div>
+                
+                <button id="mobileMenuBtn" class="md:hidden text-gray-300 hover:text-white">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="md:hidden mt-4 hidden">
+                <div class="flex flex-col space-y-4">
+                    <a href="#hero" class="text-gray-300 hover:text-white py-2 border-b border-gray-800">EMERGENCE</a>
+                    <a href="#origin" class="text-gray-300 hover:text-white py-2 border-b border-gray-800">ORIGIN</a>
+                    <a href="#hosts" class="text-gray-300 hover:text-white py-2 border-b border-gray-800">HOSTS</a>
+                    <a href="#abilities" class="text-gray-300 hover:text-white py-2 border-b border-gray-800">ABILITIES</a>
+                    <a href="#evolution" class="text-gray-300 hover:text-white py-2 border-b border-gray-800">EVOLUTION</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="relative z-10">
+        <!-- Hero Section -->
+        <section id="hero" class="min-h-screen flex items-center justify-center relative overflow-hidden section-transition">
+            <div class="container mx-auto px-4 py-20 text-center">
+                <div class="mb-8">
+                    <div class="flex justify-center space-x-4 mb-6">
+                        <div class="w-16 h-16 rounded-full venom-eye"></div>
+                        <div class="w-16 h-16 rounded-full venom-eye"></div>
+                    </div>
+                    <h2 class="text-5xl md:text-7xl font-['Orbitron'] font-black mb-6 glitch-text" data-text="WE ARE VENOM">
+                        <span class="text-white">WE ARE</span>
+                        <span class="text-red-600 ml-4">VENOM</span>
+                    </h2>
+                    <p class="text-xl md:text-2xl text-gray-300 max-w-3xl mx-auto mb-10">
+                        The living symbiote. A dark reflection. A bond that consumes. 
+                        <span class="text-red-500">We are your worst nightmare.</span>
+                    </p>
+                </div>
+                
+                <div class="relative inline-block group">
+                    <button id="exploreBtn" class="px-8 py-4 bg-gradient-to-r from-black to-gray-900 border-2 border-red-600 text-white font-['Orbitron'] text-lg tracking-wider uppercase hover:from-red-900 hover:to-black transition-all duration-500 transform hover:scale-105 relative overflow-hidden">
+                        <span class="relative z-10">EXPERIENCE THE BOND</span>
+                        <div class="absolute inset-0 bg-red-600 transform -skew-x-12 translate-x-full group-hover:translate-x-0 transition-transform duration-500"></div>
+                    </button>
+                    <div class="absolute -bottom-2 left-0 w-full h-1 bg-gradient-to-r from-transparent via-red-600 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                </div>
+                
+                <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 scroll-indicator">
+                    <div class="text-gray-400 animate-bounce">
+                        <i class="fas fa-chevron-down text-2xl"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Hero Background Animation -->
+            <div class="absolute inset-0 bg-gradient-to-b from-black via-transparent to-black z-0"></div>
+            <div class="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-black to-transparent"></div>
+        </section>
+
+        <!-- Symbiote Origin -->
+        <section id="origin" class="min-h-screen py-20 relative section-transition">
+            <div class="container mx-auto px-4">
+                <div class="flex flex-col lg:flex-row items-center">
+                    <div class="lg:w-1/2 mb-12 lg:mb-0">
+                        <h3 class="text-4xl md:text-5xl font-['Orbitron'] font-bold mb-6">
+                            <span class="text-white">SYMBIOTE</span>
+                            <span class="text-red-600"> ORIGIN</span>
+                        </h3>
+                        <div class="space-y-4 text-gray-300">
+                            <p class="text-lg">Born in the depths of space, the Venom symbiote is an alien lifeform from the planet Klyntar.</p>
+                            <p class="text-lg">Originally a benevolent species, this particular symbiote was corrupted by exposure to negative emotions during its bonding with various hosts.</p>
+                            <p class="text-lg">After bonding with Spider-Man and being rejected, it found its perfect match in Eddie Brock - a journalist consumed by hatred and vengeance.</p>
+                            <p class="text-lg">Together, they became something more: <span class="text-red-500 font-bold">Venom</span>.</p>
+                        </div>
+                        
+                        <div class="mt-8 grid grid-cols-2 gap-4">
+                            <div class="p-4 bg-gray-900/50 border border-gray-800 rounded-lg hover:border-red-600 transition-all duration-300">
+                                <h4 class="text-red-500 font-bold mb-2">KLYNTAR</h4>
+                                <p class="text-sm text-gray-400">The symbiote homeworld</p>
+                            </div>
+                            <div class="p-4 bg-gray-900/50 border border-gray-800 rounded-lg hover:border-red-600 transition-all duration-300">
+                                <h4 class="text-red-500 font-bold mb-2">SPIDER-MAN</h4>
+                                <p class="text-sm text-gray-400">First human host</p>
+                            </div>
+                            <div class="p-4 bg-gray-900/50 border border-gray-800 rounded-lg hover:border-red-600 transition-all duration-300">
+                                <h4 class="text-red-500 font-bold mb-2">EDDIE BROCK</h4>
+                                <p class="text-sm text-gray-400">Perfect host match</p>
+                            </div>
+                            <div class="p-4 bg-gray-900/50 border border-gray-800 rounded-lg hover:border-red-600 transition-all duration-300">
+                                <h4 class="text-red-500 font-bold mb-2">CORRUPTION</h4>
+                                <p class="text-sm text-gray-400">From benevolence to malice</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="lg:w-1/2 lg:pl-12">
+                        <div class="relative">
+                            <img 
+                                src="https://i.pinimg.com/1200x/c3/02/33/c3023350020cbd7b59b1826f0d073338.jpg" 
+                                alt="Symbiote origin - alien organism from Klyntar" 
+                                class="w-full rounded-lg border-2 border-gray-800 hover:border-red-600 transition-all duration-500 transform hover:scale-105"
+                                loading="lazy"
+                            />
+                            <div class="absolute -inset-4 border border-gray-700 rounded-lg -z-10"></div>
+                            <div class="absolute -bottom-4 -right-4 w-24 h-24 border-2 border-red-600 rounded-lg -z-10"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Host Profiles -->
+        <section id="hosts" class="min-h-screen py-20 bg-gradient-to-b from-black to-gray-900 section-transition">
+            <div class="container mx-auto px-4">
+                <h3 class="text-4xl md:text-5xl font-['Orbitron'] font-bold mb-12 text-center">
+                    <span class="text-white">HOST</span>
+                    <span class="text-red-600"> PROFILES</span>
+                </h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Eddie Brock -->
+                    <div class="host-card group relative overflow-hidden rounded-lg border border-gray-800 hover:border-red-600 transition-all duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-br from-black via-gray-900 to-black z-0"></div>
+                        <div class="relative z-10 p-6">
+                            <div class="flex items-center mb-4">
+                                <div class="w-12 h-12 rounded-full bg-gradient-to-r from-red-900 to-black flex items-center justify-center mr-4">
+                                    <span class="text-red-500 font-bold">EB</span>
+                                </div>
+                                <div>
+                                    <h4 class="text-xl font-bold">Eddie Brock</h4>
+                                    <p class="text-red-500 text-sm">Primary Host</p>
+                                </div>
+                            </div>
+                            <p class="text-gray-300 mb-4">A disgraced journalist whose hatred for Spider-Man made him the perfect vessel for the symbiote's rage.</p>
+                            <div class="space-y-2">
+                                <div class="flex items-center">
+                                    <div class="w-3 h-3 rounded-full bg-red-600 mr-2"></div>
+                                    <span class="text-sm text-gray-400">Bond Strength: 98%</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <div class="w-3 h-3 rounded-full bg-red-600 mr-2"></div>
+                                    <span class="text-sm text-gray-400">Control Level: Symbiotic</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-red-600 to-transparent transform translate-y-full group-hover:translate-y-0 transition-transform duration-500"></div>
+                    </div>
+                    
+                    <!-- Flash Thompson -->
+                    <div class="host-card group relative overflow-hidden rounded-lg border border-gray-800 hover:border-red-600 transition-all duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-br from-black via-gray-900 to-black z-0"></div>
+                        <div class="relative z-10 p-6">
+                            <div class="flex items-center mb-4">
+                                <div class="w-12 h-12 rounded-full bg-gradient-to-r from-blue-900 to-black flex items-center justify-center mr-4">
+                                    <span class="text-blue-400 font-bold">FT</span>
+                                </div>
+                                <div>
+                                    <h4 class="text-xl font-bold">Flash Thompson</h4>
+                                    <p class="text-blue-400 text-sm">Agent Venom</p>
+                                </div>
+                            </div>
+                            <p class="text-gray-300 mb-4">A war hero who formed a controlled bond with the symbiote, becoming a government-sanctioned superhero.</p>
+                            <div class="space-y-2">
+                                <div class="flex items-center">
+                                    <div class="w-3 h-3 rounded-full bg-blue-600 mr-2"></div>
+                                    <span class="text-sm text-gray-400">Bond Strength: 85%</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <div class="w-3 h-3 rounded-full bg-blue-600 mr-2"></div>
+                                    <span class="text-sm text-gray-400">Control Level: Controlled</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-blue-600 to-transparent transform translate-y-full group-hover:translate-y-0 transition-transform duration-500"></div>
+                    </div>
+                    
+                    <!-- Mac Gargan -->
+                    <div class="host-card group relative overflow-hidden rounded-lg border border-gray-800 hover:border-red-600 transition-all duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-br from-black via-gray-900 to-black z-0"></div>
+                        <div class="relative z-10 p-6">
+                            <div class="flex items-center mb-4">
+                                <div class="w-12 h-12 rounded-full bg-gradient-to-r from-green-900 to-black flex items-center justify-center mr-4">
+                                    <span class="text-green-500 font-bold">MG</span>
+                                </div>
+                                <div>
+                                    <h4 class="text-xl font-bold">Mac Gargan</h4>
+                                    <p class="text-green-500 text-sm">Scorpion Venom</p>
+                                </div>
+                            </div>
+                            <p class="text-gray-300 mb-4">A vicious criminal whose evil nature amplified the symbiote's darkest tendencies, creating a monstrous hybrid.</p>
+                            <div class="space-y-2">
+                                <div class="flex items-center">
+                                    <div class="w-3 h-3 rounded-full bg-green-600 mr-2"></div>
+                                    <span class="text-sm text-gray-400">Bond Strength: 92%</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <div class="w-3 h-3 rounded-full bg-green-600 mr-2"></div>
+                                    <span class="text-sm text-gray-400">Control Level: Dominated</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-green-600 to-transparent transform translate-y-full group-hover:translate-y-0 transition-transform duration-500"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Abilities & Powers -->
+        <section id="abilities" class="min-h-screen py-20 relative section-transition">
+            <div class="container mx-auto px-4">
+                <h3 class="text-4xl md:text-5xl font-['Orbitron'] font-bold mb-12 text-center">
+                    <span class="text-white">ABILITIES</span>
+                    <span class="text-red-600"> & POWERS</span>
+                </h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="ability-card p-6 border border-gray-800 rounded-lg hover:border-red-600 transition-all duration-300 hover:transform hover:scale-105 group">
+                        <div class="text-red-500 text-3xl mb-4">
+                            <i class="fas fa-fist-raised"></i>
+                        </div>
+                        <h4 class="text-xl font-bold mb-3">Super Strength</h4>
+                        <p class="text-gray-400">Can lift over 70 tons, surpassing Spider-Man's strength.</p>
+                        <div class="mt-4 pt-4 border-t border-gray-800">
+                            <div class="flex items-center">
+                                <div class="w-full bg-gray-800 rounded-full h-2">
+                                    <div class="bg-red-600 h-2 rounded-full" style="width: 95%"></div>
+                                </div>
+                                <span class="ml-2 text-sm text-gray-400">95%</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="ability-card p-6 border border-gray-800 rounded-lg hover:border-red-600 transition-all duration-300 hover:transform hover:scale-105 group">
+                        <div class="text-red-500 text-3xl mb-4">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h4 class="text-xl font-bold mb-3">Shape-Shifting</h4>
+                        <p class="text-gray-400">Can alter form, create weapons, and mimic clothing.</p>
+                        <div class="mt-4 pt-4 border-t border-gray-800">
+                            <div class="flex items-center">
+                                <div class="w-full bg-gray-800 rounded-full h-2">
+                                    <div class="bg-red-600 h-2 rounded-full" style="width: 90%"></div>
+                                </div>
+                                <span class="ml-2 text-sm text-gray-400">90%</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="ability-card p-6 border border-gray-800 rounded-lg hover:border-red-600 transition-all duration-300 hover:transform hover:scale-105 group">
+                        <div class="text-red-500 text-3xl mb-4">
+                            <i class="fas fa-biohazard"></i>
+                        </div>
+                        <h4 class="text-xl font-bold mb-3">Immunity Detection</h4>
+                        <p class="text-gray-400">Undetectable by Spider-Man's spider-sense.</p>
+                        <div class="mt-4 pt-4 border-t border-gray-800">
+                            <div class="flex items-center">
+                                <div class="w-full bg-gray-800 rounded-full h-2">
+                                    <div class="bg-red-600 h-2 rounded-full" style="width: 100%"></div>
+                                </div>
+                                <span class="ml-2 text-sm text-gray-400">100%</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="ability-card p-6 border border-gray-800 rounded-lg hover:border-red-600 transition-all duration-300 hover:transform hover:scale-105 group">
+                        <div class="text-red-500 text-3xl mb-4">
+                            <i class="fas fa-heartbeat"></i>
+                        </div>
+                        <h4 class="text-xl font-bold mb-3">Healing Factor</h4>
+                        <p class="text-gray-400">Rapid regeneration from most injuries.</p>
+                        <div class="mt-4 pt-4 border-t border-gray-800">
+                            <div class="flex items-center">
+                                <div class="w-full bg-gray-800 rounded-full h-2">
+                                    <div class="bg-red-600 h-2 rounded-full" style="width: 88%"></div>
+                                </div>
+                                <span class="ml-2 text-sm text-gray-400">88%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-12 grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div class="p-6 border border-gray-800 rounded-lg bg-gradient-to-r from-black to-gray-900/50">
+                        <h4 class="text-2xl font-bold mb-4 text-red-500">Weaknesses</h4>
+                        <ul class="space-y-3">
+                            <li class="flex items-start">
+                                <div class="w-2 h-2 rounded-full bg-red-600 mt-2 mr-3"></div>
+                                <span class="text-gray-300">Extreme heat and fire</span>
+                            </li>
+                            <li class="flex items-start">
+                                <div class="w-2 h-2 rounded-full bg-red-600 mt-2 mr-3"></div>
+                                <span class="text-gray-300">High-frequency sounds</span>
+                            </li>
+                            <li class="flex items-start">
+                                <div class="w-2 h-2 rounded-full bg-red-600 mt-2 mr-3"></div>
+                                <span class="text-gray-300">Chemical-based attacks</span>
+                            </li>
+                            <li class="flex items-start">
+                                <div class="w-2 h-2 rounded-full bg-red-600 mt-2 mr-3"></div>
+                                <span class="text-gray-300">Emotional instability of host</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="p-6 border border-gray-800 rounded-lg bg-gradient-to-r from-black to-gray-900/50">
+                        <h4 class="text-2xl font-bold mb-4 text-red-500">Symbiote Biology</h4>
+                        <p class="text-gray-300 mb-4">The Venom symbiote is a amorphous, liquid-like alien that bonds at a cellular level with its host, enhancing their abilities while sharing consciousness.</p>
+                        <div class="flex items-center space-x-4">
+                            <div class="text-center">
+                                <div class="text-red-500 text-2xl font-bold">-273°C</div>
+                                <div class="text-gray-400 text-sm">Survival Temp</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-red-500 text-2xl font-bold">7000+</div>
+                                <div class="text-gray-400 text-sm">Host Capacity</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-red-500 text-2xl font-bold">∞</div>
+                                <div class="text-gray-400 text-sm">Lifespan</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Evolution Timeline -->
+        <section id="evolution" class="min-h-screen py-20 bg-gradient-to-b from-gray-900 to-black section-transition">
+            <div class="container mx-auto px-4">
+                <h3 class="text-4xl md:text-5xl font-['Orbitron'] font-bold mb-12 text-center">
+                    <span class="text-white">EVOLUTION</span>
+                    <span class="text-red-600"> TIMELINE</span>
+                </h3>
+                
+                <div class="relative">
+                    <!-- Timeline Line -->
+                    <div class="absolute left-1/2 transform -translate-x-1/2 h-full w-1 bg-gradient-to-b from-red-900 via-red-600 to-red-900 hidden md:block"></div>
+                    
+                    <!-- Timeline Items -->
+                    <div class="space-y-12">
+                        <!-- Item 1 -->
+                        <div class="timeline-item flex flex-col md:flex-row items-center">
+                            <div class="md:w-1/2 md:pr-12 md:text-right mb-6 md:mb-0">
+                                <div class="inline-block p-4 border border-red-600 rounded-lg bg-black">
+                                    <div class="text-red-500 font-bold">1984</div>
+                                    <h4 class="text-xl font-bold mt-2">First Appearance</h4>
+                                    <p class="text-gray-400 mt-2">The symbiote first bonds with Spider-Man in Secret Wars #8</p>
+                                </div>
+                            </div>
+                            <div class="w-4 h-4 rounded-full bg-red-600 border-4 border-black z-10 hidden md:block"></div>
+                            <div class="md:w-1/2 md:pl-12">
+                                <img 
+                                    src="https://i.pinimg.com/1200x/e5/87/8e/e5878e8f7dc1af0abe287f5ef4fd2db3.jpg" 
+                                    alt="First appearance of Venom symbiote" 
+                                    class="w-full rounded-lg border border-gray-800"
+                                    loading="lazy"
+                                />
+                            </div>
+                        </div>
+                        
+                        <!-- Item 2 -->
+                        <div class="timeline-item flex flex-col md:flex-row items-center">
+                            <div class="md:w-1/2 md:pr-12 md:text-right mb-6 md:mb-0 order-2 md:order-1">
+                                <img 
+                                    src="https://i.pinimg.com/736x/e1/a4/f7/e1a4f707b720f195c300ed40bf778615.jpg" 
+                                    alt="Eddie Brock becomes Venom" 
+                                    class="w-full rounded-lg border border-gray-800"
+                                    loading="lazy"
+                                />
+                            </div>
+                            <div class="w-4 h-4 rounded-full bg-red-600 border-4 border-black z-10 hidden md:block order-1 md:order-2"></div>
+                            <div class="md:w-1/2 md:pl-12 order-3">
+                                <div class="inline-block p-4 border border-red-600 rounded-lg bg-black">
+                                    <div class="text-red-500 font-bold">1988</div>
+                                    <h4 class="text-xl font-bold mt-2">Eddie Brock Bond</h4>
+                                    <p class="text-gray-400 mt-2">The symbiote finds its perfect host in Eddie Brock, creating Venom</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Item 3 -->
+                        <div class="timeline-item flex flex-col md:flex-row items-center">
+                            <div class="md:w-1/2 md:pr-12 md:text-right mb-6 md:mb-0">
+                                <div class="inline-block p-4 border border-red-600 rounded-lg bg-black">
+                                    <div class="text-red-500 font-bold">1993</div>
+                                    <h4 class="text-xl font-bold mt-2">Carnage Emerges</h4>
+                                    <p class="text-gray-400 mt-2">Venom spawns Carnage, a more violent and unstable offspring</p>
+                                </div>
+                            </div>
+                            <div class="w-4 h-4 rounded-full bg-red-600 border-4 border-black z-10 hidden md:block"></div>
+                            <div class="md:w-1/2 md:pl-12">
+                                <img 
+                                    src="https://i.pinimg.com/736x/69/4b/d4/694bd403356713dff96120936cf2c4a3.jpg" 
+                                    alt="Carnage emerges from Venom" 
+                                    class="w-full rounded-lg border border-gray-800"
+                                    loading="lazy"
+                                />
+                            </div>
+                        </div>
+                        
+                        <!-- Item 4 -->
+                        <div class="timeline-item flex flex-col md:flex-row items-center">
+                            <div class="md:w-1/2 md:pr-12 md:text-right mb-6 md:mb-0 order-2 md:order-1">
+                                <img 
+                                    src="https://i.pinimg.com/1200x/a6/ef/25/a6ef25a4bd9f4594e899f2b6a449745a.jpg" 
+                                    alt="Agent Venom era" 
+                                    class="w-full rounded-lg border border-gray-800"
+                                    loading="lazy"
+                                />
+                            </div>
+                            <div class="w-4 h-4 rounded-full bg-red-600 border-4 border-black z-10 hidden md:block order-1 md:order-2"></div>
+                            <div class="md:w-1/2 md:pl-12 order-3">
+                                <div class="inline-block p-4 border border-red-600 rounded-lg bg-black">
+                                    <div class="text-red-500 font-bold">2011</div>
+                                    <h4 class="text-xl font-bold mt-2">Agent Venom</h4>
+                                    <p class="text-gray-400 mt-2">Flash Thompson becomes a government-controlled Venom</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Enemies & Conflicts -->
+        <section id="enemies" class="min-h-screen py-20 relative section-transition">
+            <div class="container mx-auto px-4">
+                <h3 class="text-4xl md:text-5xl font-['Orbitron'] font-bold mb-12 text-center">
+                    <span class="text-white">ENEMIES</span>
+                    <span class="text-red-600"> & CONFLICTS</span>
+                </h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="enemy-card group relative overflow-hidden rounded-lg border border-gray-800 hover:border-red-600 transition-all duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-b from-transparent to-black z-0"></div>
+                        <img 
+                            src="https://i.pinimg.com/1200x/16/6b/a8/166ba8ea0a1d336d14d5bcc2f6fd36de.jpg" 
+                            alt="Spider-Man - Original enemy" 
+                            class="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500"
+                            loading="lazy"
+                        />
+                        <div class="relative z-10 p-6">
+                            <h4 class="text-2xl font-bold mb-2">Spider-Man</h4>
+                            <p class="text-gray-400 mb-4">The original host who rejected the symbiote, creating an eternal rivalry.</p>
+                            <div class="flex items-center">
+                                <div class="w-full bg-gray-800 rounded-full h-2">
+                                    <div class="bg-red-600 h-2 rounded-full" style="width: 100%"></div>
+                                </div>
+                                <span class="ml-2 text-sm text-red-500">Rivalry: Maximum</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="enemy-card group relative overflow-hidden rounded-lg border border-gray-800 hover:border-red-600 transition-all duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-b from-transparent to-black z-0"></div>
+                        <img 
+                            src="https://i.pinimg.com/736x/d0/10/30/d010302352f5e6c528cf11e5dc13b165.jpg" 
+                            alt="Carnage - Violent offspring" 
+                            class="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500"
+                            loading="lazy"
+                        />
+                        <div class="relative z-10 p-6">
+                            <h4 class="text-2xl font-bold mb-2">Carnage</h4>
+                            <p class="text-gray-400 mb-4">A violent offspring symbiote bonded with serial killer Cletus Kasady.</p>
+                            <div class="flex items-center">
+                                <div class="w-full bg-gray-800 rounded-full h-2">
+                                    <div class="bg-red-800 h-2 rounded-full" style="width: 95%"></div>
+                                </div>
+                                <span class="ml-2 text-sm text-red-700">Hatred: Extreme</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="enemy-card group relative overflow-hidden rounded-lg border border-gray-800 hover:border-red-600 transition-all duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-b from-transparent to-black z-0"></div>
+                        <img 
+                            src="https://i.pinimg.com/736x/c8/b6/73/c8b67301512035f19e976c36b308c252.jpg" 
+                            alt="Anti-Venom - Cured symbiote" 
+                            class="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500"
+                            loading="lazy"
+                        />
+                        <div class="relative z-10 p-6">
+                            <h4 class="text-2xl font-bold mb-2">Anti-Venom</h4>
+                            <p class="text-gray-400 mb-4">A "cured" symbiote with healing properties that can purge other symbiotes.</p>
+                            <div class="flex items-center">
+                                <div class="w-full bg-gray-800 rounded-full h-2">
+                                    <div class="bg-white h-2 rounded-full" style="width: 90%"></div>
+                                </div>
+                                <span class="ml-2 text-sm text-gray-300">Threat: Critical</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery & Media -->
+        <section id="gallery" class="min-h-screen py-20 bg-gradient-to-b from-black to-gray-900 section-transition">
+            <div class="container mx-auto px-4">
+                <h3 class="text-4xl md:text-5xl font-['Orbitron'] font-bold mb-12 text-center">
+                    <span class="text-white">GALLERY</span>
+                    <span class="text-red-600"> & MEDIA</span>
+                </h3>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="gallery-item group relative overflow-hidden rounded-lg border border-gray-800">
+                        <img 
+                            src="https://i.pinimg.com/736x/eb/1c/ba/eb1cba8d02b78434c0dbef6ac61a121e.jpg" 
+                            alt="Venom comic cover art" 
+                            class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500"
+                            loading="lazy"
+                        />
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                            <div>
+                                <h4 class="text-white font-bold text-lg">Classic Cover Art</h4>
+                                <p class="text-gray-300 text-sm">Amazing Spider-Man #300</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="gallery-item group relative overflow-hidden rounded-lg border border-gray-800">
+                        <img 
+                            src="https://i.pinimg.com/736x/69/a5/85/69a58538787d6893a4881b395a62f5c0.jpg" 
+                            alt="Venom movie still" 
+                            class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500"
+                            loading="lazy"
+                        />
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                            <div>
+                                <h4 class="text-white font-bold text-lg">Live Action</h4>
+                                <p class="text-gray-300 text-sm">Venom (2018) Movie</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="gallery-item group relative overflow-hidden rounded-lg border border-gray-800">
+                        <img 
+                            src="https://i.pinimg.com/736x/b9/79/76/b979760508516486b2fb6032d8fae147.jpg" 
+                            alt="Venom video game" 
+                            class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500"
+                            loading="lazy"
+                        />
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                            <div>
+                                <h4 class="text-white font-bold text-lg">Video Game</h4>
+                                <p class="text-gray-300 text-sm">Marvel's Spider-Man 2</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="gallery-item group relative overflow-hidden rounded-lg border border-gray-800">
+                        <img 
+                            src="https://i.pinimg.com/736x/37/3a/a6/373aa6176c61c5f5d01c2920b387fd52.jpg" 
+                            alt="Venom concept art" 
+                            class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500"
+                            loading="lazy"
+                        />
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                            <div>
+                                <h4 class="text-white font-bold text-lg">Concept Art</h4>
+                                <p class="text-gray-300 text-sm">Symbiote Design Evolution</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="gallery-item group relative overflow-hidden rounded-lg border border-gray-800">
+                        <img 
+                            src="https://i.pinimg.com/736x/e2/2e/db/e22edbbe6f6be6172400b45534261493.jpg" 
+                            alt="Venom collectibles" 
+                            class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500"
+                            loading="lazy"
+                        />
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                            <div>
+                                <h4 class="text-white font-bold text-lg">Collectibles</h4>
+                                <p class="text-gray-300 text-sm">Hot Toys Figure</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="gallery-item group relative overflow-hidden rounded-lg border border-gray-800">
+                        <img 
+                            src="https://i.pinimg.com/736x/90/3f/a6/903fa6dafa906b0509d7c2d433152394.jpg" 
+                            alt="Venom fan art" 
+                            class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-500"
+                            loading="lazy"
+                        />
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                            <div>
+                                <h4 class="text-white font-bold text-lg">Fan Art</h4>
+                                <p class="text-gray-300 text-sm">Community Creations</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Future / Domination -->
+        <section id="future" class="min-h-screen py-20 relative section-transition">
+            <div class="container mx-auto px-4">
+                <div class="max-w-4xl mx-auto text-center">
+                    <h3 class="text-4xl md:text-5xl font-['Orbitron'] font-bold mb-8">
+                        <span class="text-white">FUTURE</span>
+                        <span class="text-red-600"> DOMINATION</span>
+                    </h3>
+                    
+                    <div class="mb-12">
+                        <p class="text-xl text-gray-300 mb-6">
+                            The Venom symbiote continues to evolve, adapt, and spread. With each new host, it grows stronger, smarter, and more dangerous.
+                        </p>
+                        <p class="text-xl text-gray-300 mb-6">
+                            What began as a simple alien costume has become one of Marvel's most complex and enduring characters - an anti-hero, a monster, a father, and a force of nature.
+                        </p>
+                        <p class="text-2xl text-red-500 font-bold">
+                            The symbiote is eternal. The bond is forever. <span class="text-white">We are Venom.</span>
+                        </p>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+                        <div class="p-6 border border-gray-800 rounded-lg bg-gradient-to-b from-black to-gray-900/30">
+                            <div class="text-red-500 text-4xl mb-4">
+                                <i class="fas fa-infinity"></i>
+                            </div>
+                            <h4 class="text-xl font-bold mb-3">Eternal Evolution</h4>
+                            <p class="text-gray-400">The symbiote constantly adapts and evolves with each new host.</p>
+                        </div>
+                        
+                        <div class="p-6 border border-gray-800 rounded-lg bg-gradient-to-b from-black to-gray-900/30">
+                            <div class="text-red-500 text-4xl mb-4">
+                                <i class="fas fa-globe-americas"></i>
+                            </div>
+                            <h4 class="text-xl font-bold mb-3">Global Threat</h4>
+                            <p class="text-gray-400">From New York to the cosmos, Venom's influence spreads.</p>
+                        </div>
+                        
+                        <div class="p-6 border border-gray-800 rounded-lg bg-gradient-to-b from-black to-gray-900/30">
+                            <div class="text-red-500 text-4xl mb-4">
+                                <i class="fas fa-dna"></i>
+                            </div>
+                            <h4 class="text-xl font-bold mb-3">Symbiote Empire</h4>
+                            <p class="text-gray-400">A growing lineage of symbiotes with Venom at its core.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="relative inline-block group">
+                        <button id="symbioteBtn" class="px-8 py-4 bg-gradient-to-r from-black to-red-900 border-2 border-red-600 text-white font-['Orbitron'] text-lg tracking-wider uppercase hover:from-red-800 hover:to-black transition-all duration-500 transform hover:scale-105 relative overflow-hidden">
+                            <span class="relative z-10">JOIN THE SYMBIOTE</span>
+                            <div class="absolute inset-0 bg-red-600 transform -skew-x-12 translate-x-full group-hover:translate-x-0 transition-transform duration-500"></div>
+                        </button>
+                        <div class="absolute -inset-4 border border-red-600/30 rounded-lg -z-10 group-hover:animate-pulse"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Hidden Easter Egg Section -->
+            <div id="easterEgg" class="fixed inset-0 bg-black z-50 hidden items-center justify-center">
+                <div class="text-center p-8 max-w-2xl">
+                    <div class="flex justify-center space-x-4 mb-6">
+                        <div class="w-12 h-12 rounded-full venom-eye"></div>
+                        <div class="w-12 h-12 rounded-full venom-eye"></div>
+                    </div>
+                    <h4 class="text-3xl font-['Orbitron'] font-bold mb-4 text-red-500">SYMBIOTE DETECTED</h4>
+                    <p class="text-xl text-gray-300 mb-6">The bond is forming... You feel it, don't you? The power. The hunger.</p>
+                    <p class="text-lg text-gray-400 mb-8">We are always watching. We are always hungry.</p>
+                    <button id="closeEasterEgg" class="px-6 py-3 border border-red-600 text-red-500 hover:bg-red-600 hover:text-black transition-colors duration-300">
+                        RESIST THE BOND
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-black border-t border-gray-900 py-12 relative z-10">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-8 md:mb-0">
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-6 h-6 rounded-full venom-eye"></div>
+                        <h5 class="text-xl font-['Orbitron'] font-bold">
+                            <span class="text-white">VENOM</span>
+                            <span class="text-red-600">:</span>
+                            <span class="text-gray-400">SYMBIOTE</span>
+                        </h5>
+                    </div>
+                    <p class="text-gray-500 text-sm">© 2024 Marvel Entertainment. All rights reserved.</p>
+                    <p class="text-gray-500 text-sm mt-2">This is a fan-made interactive experience.</p>
+                </div>
+                
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-red-500 transition-colors duration-300">
+                        <i class="fab fa-twitter text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-red-500 transition-colors duration-300">
+                        <i class="fab fa-instagram text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-red-500 transition-colors duration-300">
+                        <i class="fab fa-youtube text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-red-500 transition-colors duration-300">
+                        <i class="fab fa-discord text-xl"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="mt-8 pt-8 border-t border-gray-900 text-center">
+                <p class="text-gray-600 text-sm">
+                    This website features organic symbiote animations. For best experience, use a modern browser.
+                    <br>
+                    Venom and all related characters are trademarks of Marvel Entertainment.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Slime Drip Elements (Dynamically Generated) -->
+    <div id="slimeDrips"></div>
+
+    <script>
+        // Define data at the beginning
+        const sectionData = {
+            "hero": { "title": "Emergence", "color": "red" },
+            "origin": { "title": "Symbiote Origin", "color": "red" },
+            "hosts": { "title": "Host Profiles", "color": "red" },
+            "abilities": { "title": "Abilities & Powers", "color": "red" },
+            "evolution": { "title": "Evolution Timeline", "color": "red" },
+            "enemies": { "title": "Enemies & Conflicts", "color": "red" },
+            "gallery": { "title": "Gallery & Media", "color": "red" },
+            "future": { "title": "Future Domination", "color": "red" }
+        };
+
+        const tendrilPaths = [
+            { "startX": -100, "startY": "25%", "duration": 25000, "delay": 0 },
+            { "startX": "100%", "startY": "33%", "duration": 30000, "delay": 5000 },
+            { "startX": -100, "startY": "75%", "duration": 35000, "delay": 10000 },
+            { "startX": "100%", "startY": "60%", "duration": 28000, "delay": 15000 },
+            { "startX": -100, "startY": "40%", "duration": 32000, "delay": 20000 }
+        ];
+
+        // Initialize when DOM is loaded
+        document.addEventListener("DOMContentLoaded", function() {
+            // Mobile menu toggle
+            const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+            const mobileMenu = document.getElementById("mobileMenu");
+            
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener("click", function() {
+                    mobileMenu.classList.toggle("hidden");
+                });
+            }
+
+            // Navigation smooth scrolling
+            const navLinks = document.querySelectorAll(".nav-link, #mobileMenu a");
+            navLinks.forEach(link => {
+                link.addEventListener("click", function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute("href");
+                    const targetSection = document.querySelector(targetId);
+                    
+                    if (targetSection) {
+                        // Close mobile menu if open
+                        if (mobileMenu && !mobileMenu.classList.contains("hidden")) {
+                            mobileMenu.classList.add("hidden");
+                        }
+                        
+                        // Smooth scroll to section
+                        window.scrollTo({
+                            top: targetSection.offsetTop - 80,
+                            behavior: "smooth"
+                        });
+                    }
+                });
+            });
+
+            // Explore button
+            const exploreBtn = document.getElementById("exploreBtn");
+            if (exploreBtn) {
+                exploreBtn.addEventListener("click", function() {
+                    const originSection = document.getElementById("origin");
+                    if (originSection) {
+                        window.scrollTo({
+                            top: originSection.offsetTop - 80,
+                            behavior: "smooth"
+                        });
+                    }
+                });
+            }
+
+            // Symbiote button (easter egg)
+            const symbioteBtn = document.getElementById("symbioteBtn");
+            const easterEgg = document.getElementById("easterEgg");
+            const closeEasterEgg = document.getElementById("closeEasterEgg");
+            
+            if (symbioteBtn && easterEgg && closeEasterEgg) {
+                symbioteBtn.addEventListener("click", function() {
+                    easterEgg.classList.remove("hidden");
+                    easterEgg.classList.add("flex");
+                    
+                    // Add pulsing effect
+                    document.body.style.overflow = "hidden";
+                });
+                
+                closeEasterEgg.addEventListener("click", function() {
+                    easterEgg.classList.add("hidden");
+                    easterEgg.classList.remove("flex");
+                    document.body.style.overflow = "auto";
+                });
+            }
+
+            // Create dynamic slime drips
+            function createSlimeDrip() {
+                const slimeDrips = document.getElementById("slimeDrips");
+                if (!slimeDrips) return;
+                
+                const drip = document.createElement("div");
+                const left = Math.random() * 100;
+                const duration = 3 + Math.random() * 4;
+                const delay = Math.random() * 10;
+                
+                drip.className = "absolute w-px h-16 bg-gradient-to-b from-red-500/50 to-transparent pointer-events-none";
+                drip.style.left = `${left}%`;
+                drip.style.top = "-64px";
+                drip.style.animation = `slimeDrip ${duration}s linear infinite`;
+                drip.style.animationDelay = `${delay}s`;
+                drip.style.opacity = "0.7";
+                
+                slimeDrips.appendChild(drip);
+                
+                // Remove after animation completes to prevent DOM overload
+                setTimeout(() => {
+                    if (drip.parentNode === slimeDrips) {
+                        slimeDrips.removeChild(drip);
+                    }
+                }, (duration + delay) * 1000);
+            }
+
+            // Generate initial slime drips
+            for (let i = 0; i < 5; i++) {
+                setTimeout(createSlimeDrip, i * 1000);
+            }
+
+            // Continue generating slime drips
+            setInterval(createSlimeDrip, 2000);
+
+            // Parallax effect on scroll
+            let lastScrollTop = 0;
+            window.addEventListener("scroll", function() {
+                const st = window.pageYOffset || document.documentElement.scrollTop;
+                const scrollSpeed = Math.abs(st - lastScrollTop);
+                
+                // Adjust animation speed based on scroll speed
+                const tendrils = document.querySelectorAll(".animate-tendrilCrawl");
+                tendrils.forEach(tendril => {
+                    const currentDuration = parseFloat(getComputedStyle(tendril).animationDuration);
+                    const newDuration = Math.max(15, Math.min(40, 25 - scrollSpeed * 0.1));
+                    tendril.style.animationDuration = `${newDuration}s`;
+                });
+                
+                // Parallax layers
+                const parallaxLayers = document.querySelectorAll(".parallax-layer");
+                parallaxLayers.forEach(layer => {
+                    const speed = layer.dataset.speed || 0.5;
+                    const yPos = -(st * speed);
+                    layer.style.transform = `translateY(${yPos}px)`;
+                });
+                
+                lastScrollTop = st <= 0 ? 0 : st;
+            });
+
+            // Hover effects for interactive elements
+            const interactiveElements = document.querySelectorAll(".host-card, .ability-card, .enemy-card, .gallery-item");
+            interactiveElements.forEach(element => {
+                element.addEventListener("mouseenter", function() {
+                    // Add liquid stretch effect
+                    this.style.transform = "scale(1.02)";
+                    
+                    // Occasionally add bite mark effect (10% chance)
+                    if (Math.random() < 0.1) {
+                        const biteMark = document.createElement("div");
+                        biteMark.className = "absolute inset-0 border-2 border-red-600/30 rounded-lg bite-mark pointer-events-none";
+                        biteMark.style.animation = "pulse 0.5s";
+                        this.appendChild(biteMark);
+                        
+                        setTimeout(() => {
+                            if (biteMark.parentNode === this) {
+                                this.removeChild(biteMark);
+                            }
+                        }, 500);
+                    }
+                });
+                
+                element.addEventListener("mouseleave", function() {
+                    this.style.transform = "scale(1)";
+                });
+            });
+
+            // Section transition animations
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: "0px 0px -50px 0px"
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("opacity-100", "translate-y-0");
+                        entry.target.classList.remove("opacity-0", "translate-y-10");
+                    }
+                });
+            }, observerOptions);
+
+            // Observe all sections for scroll animations
+            const sections = document.querySelectorAll("section");
+            sections.forEach(section => {
+                section.classList.add("opacity-0", "translate-y-10", "transition-all", "duration-700");
+                observer.observe(section);
+            });
+
+            // Add breathing animation to body for organic feel
+            document.body.style.animation = "breathe 8s infinite ease-in-out";
+
+            // Create additional tendrils dynamically
+            function createTendril() {
+                const tendrilContainer = document.querySelector(".fixed.inset-0.pointer-events-none");
+                if (!tendrilContainer) return;
+                
+                const path = tendrilPaths[Math.floor(Math.random() * tendrilPaths.length)];
+                const tendril = document.createElement("div");
+                
+                tendril.className = "absolute h-px bg-gradient-to-r from-transparent via-gray-700 to-transparent pointer-events-none";
+                tendril.style.width = `${100 + Math.random() * 200}px`;
+                tendril.style.left = `${path.startX}px`;
+                tendril.style.top = path.startY;
+                tendril.style.animation = `tendrilCrawl ${path.duration}ms linear infinite`;
+                tendril.style.animationDelay = `${path.delay}ms`;
+                tendril.style.opacity = `${0.3 + Math.random() * 0.4}`;
+                
+                tendrilContainer.appendChild(tendril);
+                
+                // Clean up old tendrils
+                setTimeout(() => {
+                    if (tendril.parentNode === tendrilContainer) {
+                        tendrilContainer.removeChild(tendril);
+                    }
+                }, path.duration + path.delay);
+            }
+
+            // Generate initial tendrils
+            for (let i = 0; i < 3; i++) {
+                setTimeout(createTendril, i * 3000);
+            }
+
+            // Continue generating tendrils
+            setInterval(createTendril, 8000);
+
+            // Add scroll progress indicator
+            const progressBar = document.createElement("div");
+            progressBar.id = "scrollProgress";
+            progressBar.className = "fixed top-0 left-0 h-1 bg-gradient-to-r from-red-900 via-red-600 to-red-900 z-50";
+            progressBar.style.width = "0%";
+            document.body.appendChild(progressBar);
+
+            window.addEventListener("scroll", function() {
+                const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+                const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                const scrolled = (winScroll / height) * 100;
+                progressBar.style.width = scrolled + "%";
+                
+                // Change color based on scroll position
+                if (scrolled > 75) {
+                    progressBar.className = "fixed top-0 left-0 h-1 bg-gradient-to-r from-red-900 via-red-800 to-black z-50";
+                } else if (scrolled > 50) {
+                    progressBar.className = "fixed top-0 left-0 h-1 bg-gradient-to-r from-red-900 via-red-600 to-red-900 z-50";
+                } else {
+                    progressBar.className = "fixed top-0 left-0 h-1 bg-gradient-to-r from-red-900 via-red-600 to-red-900 z-50";
+                }
+            });
+
+            // Add keyboard shortcuts for immersive experience
+            document.addEventListener("keydown", function(e) {
+                // V key for Venom eyes effect
+                if (e.key === "v" || e.key === "V") {
+                    const eyes = document.querySelectorAll(".venom-eye");
+                    eyes.forEach(eye => {
+                        eye.style.animation = "pulse 0.5s infinite";
+                        setTimeout(() => {
+                            eye.style.animation = "pulse 3s infinite";
+                        }, 1000);
+                    });
+                }
+                
+                // Escape key to close easter egg
+                if (e.key === "Escape" && easterEgg && !easterEgg.classList.contains("hidden")) {
+                    easterEgg.classList.add("hidden");
+                    easterEgg.classList.remove("flex");
+                    document.body.style.overflow = "auto";
+                }
+            });
+
+            // Add resize handler for responsive adjustments
+            window.addEventListener("resize", function() {
+                // Adjust animation speeds on mobile
+                if (window.innerWidth < 768) {
+                    const tendrils = document.querySelectorAll(".animate-tendrilCrawl");
+                    tendrils.forEach(tendril => {
+                        tendril.style.animationDuration = "40s";
+                    });
+                }
+            });
+
+            // Initialize for mobile
+            if (window.innerWidth < 768) {
+                const tendrils = document.querySelectorAll(".animate-tendrilCrawl");
+                tendrils.forEach(tendril => {
+                    tendril.style.animationDuration = "40s";
+                });
+            }
+        });
+
+        // Add performance optimization
+        window.addEventListener("load", function() {
+            // Lazy load images that are not in viewport
+            const images = document.querySelectorAll("img[loading='lazy']");
+            const imageObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const img = entry.target;
+                        img.src = img.dataset.src;
+                        img.classList.add("loaded");
+                        observer.unobserve(img);
+                    }
+                });
+            });
+
+            images.forEach(img => {
+                if (!img.classList.contains("loaded")) {
+                    imageObserver.observe(img);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
